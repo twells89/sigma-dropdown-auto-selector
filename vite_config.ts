@@ -6,7 +6,8 @@ export default defineConfig({
   base: '/sigma-dropdown-auto-selector/',
   server: {
     port: 3000,
-    host: true
+    // Loopback only. Never bind the dev server to 0.0.0.0 / `host: true` (CVE-2026-140097).
+    host: 'localhost'
   },
   build: {
     outDir: 'dist',
